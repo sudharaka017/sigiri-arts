@@ -1,0 +1,192 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ── Theme Variables ── */
+:root {
+  --bg-1: #f4f4f5;
+  --bg-2: #ffffff;
+  --bg-3: #efefef;
+  --bg-card: #ffffff;
+  --c-1: #111111;
+  --c-2: #444444;
+  --c-3: #777777;
+  --c-4: #aaaaaa;
+  --b-1: #e4e4e7;
+  --b-2: #d4d4d8;
+  --red: #CC0000;
+  --red-h: #FF1111;
+}
+
+.dark {
+  --bg-1: #0a0a0a;
+  --bg-2: #111111;
+  --bg-3: #1a1a1a;
+  --bg-card: #141414;
+  --c-1: #ffffff;
+  --c-2: #C0C0C0;
+  --c-3: #888888;
+  --c-4: #555555;
+  --b-1: #242424;
+  --b-2: #343434;
+  --red: #CC0000;
+  --red-h: #FF1111;
+}
+
+*,*::before,*::after { box-sizing:border-box; padding:0; margin:0; }
+
+html {
+  scroll-behavior: smooth;
+  overflow-x: hidden;
+}
+
+body {
+  background: var(--bg-1);
+  color: var(--c-2);
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  overflow-x: hidden;
+  line-height: 1.6;
+  transition: background 0.3s ease, color 0.3s ease;
+}
+
+.gradient-text {
+  background: linear-gradient(135deg, #CC0000, #C0C0C0);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.card-glow:hover {
+  box-shadow: 0 0 25px rgba(204,0,0,0.25);
+  transition: box-shadow 0.3s ease;
+}
+
+.red-glow { box-shadow: 0 0 20px rgba(204,0,0,0.4); }
+
+.section-divider {
+  background: linear-gradient(90deg, transparent, #CC0000, transparent);
+  height: 1px;
+  width: 100%;
+}
+
+.page-container {
+  width: 100%;
+  max-width: 1280px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 2rem;
+  padding-right: 2rem;
+}
+@media (min-width:480px) { .page-container { padding-left:2.5rem; padding-right:2.5rem; } }
+@media (min-width:640px) { .page-container { padding-left:3.5rem; padding-right:3.5rem; } }
+@media (min-width:1024px) { .page-container { padding-left:5rem; padding-right:5rem; } }
+
+input:focus, textarea:focus, select:focus {
+  outline: none;
+  border-color: #CC0000 !important;
+  box-shadow: 0 0 0 2px rgba(204,0,0,0.15);
+}
+
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--bg-2); }
+::-webkit-scrollbar-thumb { background: #CC0000; border-radius: 3px; }
+
+/* ── Scroll Reveal Animations ── */
+.reveal {
+  opacity: 0 !important;
+  transform: translateY(45px) scale(0.98);
+  transition: opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1), transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+}
+
+.reveal.active {
+  opacity: 1 !important;
+  transform: translateY(0) scale(1);
+}
+
+.reveal-delay-1 { transition-delay: 0.12s; }
+.reveal-delay-2 { transition-delay: 0.22s; }
+.reveal-delay-3 { transition-delay: 0.32s; }
+.reveal-delay-4 { transition-delay: 0.42s; }
+
+/* ── Navbar Animations ── */
+@keyframes navSlideDown {
+  0% {
+    transform: translateY(-100%);
+    opacity: 0;
+  }
+  100% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.animate-nav-drop {
+  animation: navSlideDown 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes shimmerSweep {
+  0% {
+    transform: translateX(-150%) skewX(-20deg);
+  }
+  100% {
+    transform: translateX(250%) skewX(-20deg);
+  }
+}
+
+.animate-shimmer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 50%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.35), transparent);
+  animation: shimmerSweep 3s infinite ease-in-out;
+}
+
+/* ── Running / Rotating Border Beam Animation ── */
+@keyframes spinBorder {
+  0% {
+    transform: translate(-50%, -50%) rotate(0deg);
+  }
+  100% {
+    transform: translate(-50%, -50%) rotate(360deg);
+  }
+}
+
+.running-border-box {
+  position: relative !important;
+  overflow: hidden !important;
+  border-radius: 1.5rem !important; /* rounded-3xl */
+  padding: 3px !important;
+  background: #222 !important;
+  box-shadow: 0 0 35px rgba(204, 0, 0, 0.6) !important;
+}
+
+.running-border-beam {
+  position: absolute !important;
+  top: 50% !important;
+  left: 50% !important;
+  width: 400% !important;
+  height: 400% !important;
+  background: conic-gradient(
+    from 0deg,
+    transparent 0deg 240deg,
+    rgba(204, 0, 0, 0.2) 270deg,
+    #CC0000 320deg,
+    #FF2222 350deg,
+    #FFFFFF 360deg
+  ) !important;
+  animation: spinBorder 3s linear infinite !important;
+  transform-origin: center center !important;
+  pointer-events: none !important;
+  z-index: 1 !important;
+}
+
+.running-border-inner {
+  position: relative !important;
+  z-index: 2 !important;
+  background: #141414 !important;
+  border-radius: calc(1.5rem - 3px) !important;
+  width: 100% !important;
+  height: 100% !important;
+}

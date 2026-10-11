@@ -1,0 +1,217 @@
+"use client";
+import Image from "next/image";
+import Link from "next/link";
+import { useState, useEffect } from "react";
+import { usePathname } from "next/navigation";
+import { useTheme } from "@/components/ThemeProvider";
+
+const navLinks = [
+  { label: "Home", href: "#home" },
+  { label: "Services", href: "#services" },
+  { label: "Gallery", href: "#gallery" },
+  { label: "About", href: "#about" },
+  { label: "Contact", href: "#contact" },
+];
+
+export default function Navbar() {
+  const pathname = usePathname();
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  const [activeSection, setActiveSection] = useState("home");
+  const { theme, toggle } = useTheme();
+
+  useEffect(() => {
+    const handleScroll = () => {
+      setScrolled(window.scrollY > 20);
+
+      // ScrollSpy: Detect which section is currently in view
+      const sections = ["home", "services", "gallery", "about", "contact"];
+      const scrollPosition = window.scrollY + 120;
+
+      for (const section of sections) {
+        const el = document.getElementById(section);
+        if (el) {
+          const top = el.offsetTop;
+          const height = el.offsetHeight;
+          if (scrollPosition >= top && scrollPosition < top + height) {
+            setActiveSection(section);
+            break;
+          }
+        }
+      }
+    };
+
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    handleScroll();
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
+
+  if (pathname?.startsWith("/admin")) return null;
+
+  return (
+    <header className="fixed top-0 left-0 right-0 z-50 animate-nav-drop">
+      {/* Topmost edge container with glassmorphic navbar & dynamic border transition */}
+      <nav
+        className={`w-full transition-all duration-500 border-b ${
+          scrolled
+            ? "bg-[var(--bg-1)]/95 backdrop-blur-2xl border-[#CC0000]/40 shadow-[0_12px_35px_rgba(0,0,0,0.6)] py-3 sm:py-3.5"
+            : "bg-[var(--bg-1)]/80 backdrop-blur-md border-[var(--b-1)] py-4.5 sm:py-5"
+        }`}
+      >
+        {/* Main Bar Container */}
+        <div className="max-w-[1450px] mx-auto px-5 sm:px-8 flex items-center justify-between gap-5">
+          {/* Brand Logo & Name - Explicitly shifted to the right */}
+          <Link
+            href="/"
+            onClick={(e) => {
+              if (window.location.pathname === "/") {
+                e.preventDefault();
+                window.scrollTo({ top: 0, behavior: "smooth" });
+                window.history.pushState(null, "", "/");
+              }
+            }}
+            style={{ marginLeft: "70px" }}
+            className="flex items-center gap-3.5 group shrink-0 cursor-pointer"
+            title="Go to Home"
+          >
+            <div className="relative">
+              <div className="absolute -inset-1.5 bg-[#CC0000]/30 rounded-full blur-md opacity-0 group-hover:opacity-100 transition-all duration-500 group-hover:scale-125" />
+              <Image
+                src="/logo.png"
+                alt="Sigiri Arts"
+                width={48}
+                height={48}
+                className="relative object-contain transition-transform duration-300 group-hover:scale-110"
+              />
+            </div>
+            <div>
+              <div className="flex items-center gap-2">
+                <span className="text-[var(--c-1)] font-black text-base sm:text-lg tracking-wider leading-none group-hover:text-[#CC0000] transition-colors">
+                  SIGIRI ARTS
+                </span>
+                <span className="inline-block w-2 h-2 rounded-full bg-[#CC0000] animate-ping" />
+              </div>
+              <p className="text-[#CC0000] text-[10px] sm:text-[11px] font-extrabold tracking-[0.35em] uppercase leading-none mt-1.5">
+                INGIRIYA
+              </p>
+            </div>
+          </Link>
+
+          {/* Unified Desktop Navigation Container - LARGER & Roomier */}
+          <div className="hidden md:flex items-center justify-between gap-4 lg:gap-6 bg-[var(--bg-2)]/90 border border-[var(--b-1)] px-6 py-2.5 rounded-none shadow-md backdrop-blur-xl font-[Arial,sans-serif]">
+            {navLinks.map((link) => {
+              const isActive = activeSection === link.href.replace("#", "");
+              return (
+                <Link
+                  key={link.href}
+                  href={link.href}
+                  className={`relative px-4 py-2 rounded-none text-xs sm:text-sm font-bold tracking-wider uppercase transition-all duration-300 whitespace-nowrap ${
+                    isActive
+                      ? "text-white bg-[#CC0000] shadow-[0_0_15px_rgba(204,0,0,0.5)] scale-105"
+                      : "text-[var(--c-3)] hover:text-white hover:bg-[#CC0000]/80"
+                  }`}
+                >
+                  {link.label}
+                  {isActive && (
+                    <span className="absolute bottom-0 left-0 right-0 h-[2.5px] bg-white animate-pulse" />
+                  )}
+                </Link>
+              );
+            })}
+
+            {/* Divider Dot */}
+            <span className="w-2 h-2 bg-[var(--b-2)]" />
+
+            {/* WhatsApp Number Button - LARGER */}
+            <a
+              href="https://wa.me/94779533574?text=Hi%20Sigiri%20Arts"
+              target="_blank"
+              rel="noreferrer"
+              className="flex items-center gap-2 bg-green-500/10 hover:bg-green-600 text-green-500 hover:text-white border border-green-500/30 px-4 py-2 rounded-none text-xs sm:text-sm font-bold transition-all shadow-sm group whitespace-nowrap hover:shadow-[0_0_15px_rgba(34,197,94,0.4)]"
+              title="Chat on WhatsApp"
+            >
+              <span className="text-base group-hover:scale-125 transition-transform duration-300">💬</span>
+              <span className="text-xs sm:text-sm font-semibold tracking-wide">077 953 3574</span>
+            </a>
+
+            {/* Contact Button - LARGER */}
+            <Link
+              href="#contact"
+              className="relative overflow-hidden bg-gradient-to-r from-[#CC0000] to-[#E60000] hover:from-[#E60000] hover:to-[#FF1111] text-white px-6 py-2 text-xs sm:text-sm font-black tracking-widest uppercase transition-all rounded-none shadow-[0_0_15px_rgba(204,0,0,0.4)] hover:shadow-[0_0_25px_rgba(204,0,0,0.7)] hover:scale-105 whitespace-nowrap"
+            >
+              {/* Shimmer Light Bar */}
+              <span className="animate-shimmer pointer-events-none" />
+              <span className="relative z-10">CONTACT</span>
+            </Link>
+          </div>
+
+          {/* Right Action: Theme Switcher & Mobile Hamburger - LARGER */}
+          <div className="flex items-center gap-3 shrink-0">
+            {/* Theme Toggle Button */}
+            <button
+              onClick={toggle}
+              title="Toggle Light/Dark Theme"
+              className="w-10 h-10 rounded-full border border-[var(--b-1)] bg-[var(--bg-2)] hover:border-[#CC0000] text-[var(--c-2)] hover:text-[#CC0000] transition-all flex items-center justify-center text-sm shadow-sm hover:rotate-45"
+            >
+              {theme === "dark" ? "☀️" : "🌙"}
+            </button>
+
+            {/* Mobile Menu Hamburger */}
+            <button
+              className="md:hidden text-[var(--c-1)] hover:text-[#CC0000] p-2 rounded-lg border border-[var(--b-1)] bg-[var(--bg-2)] transition-colors"
+              onClick={() => setMenuOpen(!menuOpen)}
+              aria-label="Toggle Menu"
+            >
+              <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                {menuOpen ? (
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M6 18L18 6M6 6l12 12" />
+                ) : (
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M4 6h16M4 12h16M4 18h16" />
+                )}
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        {/* Ambient bottom animated glow line */}
+        <div className="h-[1px] w-full bg-gradient-to-r from-transparent via-[#CC0000]/50 to-transparent" />
+      </nav>
+
+      {/* Mobile Menu Dropdown */}
+      {menuOpen && (
+        <div className="md:hidden w-full bg-[var(--bg-1)]/98 backdrop-blur-2xl border-b border-[#CC0000]/30 shadow-2xl animate-in slide-in-from-top duration-300 px-6 py-6">
+          <div className="flex flex-col gap-2 max-w-md mx-auto">
+            {navLinks.map((link) => (
+              <Link
+                key={link.href}
+                href={link.href}
+                className="py-3 px-4 rounded-2xl text-[var(--c-1)] hover:bg-[#CC0000]/15 hover:text-[#CC0000] text-xs font-black tracking-widest uppercase transition-all flex items-center justify-between"
+                onClick={() => setMenuOpen(false)}
+              >
+                <span>{link.label}</span>
+                <span className="text-[#CC0000]">→</span>
+              </Link>
+            ))}
+
+            <div className="pt-4 mt-2 border-t border-[var(--b-1)] flex items-center justify-between gap-3">
+              <a
+                href="tel:0779533574"
+                className="text-xs font-bold text-green-500 flex items-center gap-1.5 bg-green-500/10 px-3 py-2 rounded-xl"
+              >
+                <span>📞</span>
+                <span>077 953 3574</span>
+              </a>
+              <Link
+                href="#contact"
+                className="bg-[#CC0000] text-white px-5 py-2 rounded-xl text-xs font-black uppercase tracking-wider shadow-md"
+                onClick={() => setMenuOpen(false)}
+              >
+                Contact Us
+              </Link>
+            </div>
+          </div>
+        </div>
+      )}
+    </header>
+  );
+}
