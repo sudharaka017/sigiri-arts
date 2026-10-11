@@ -59,8 +59,8 @@ export default function Navbar() {
         }`}
       >
         {/* Main Bar Container */}
-        <div className="max-w-[1450px] mx-auto px-5 sm:px-8 flex items-center justify-between gap-5">
-          {/* Brand Logo & Name - Explicitly shifted to the right */}
+        <div className="max-w-[1450px] mx-auto px-4 sm:px-6 lg:px-10 flex items-center justify-between gap-4">
+          {/* Brand Logo & Name */}
           <Link
             href="/"
             onClick={(e) => {
@@ -70,35 +70,34 @@ export default function Navbar() {
                 window.history.pushState(null, "", "/");
               }
             }}
-            style={{ marginLeft: "70px" }}
-            className="flex items-center gap-3.5 group shrink-0 cursor-pointer"
+            className="flex items-center gap-2.5 sm:gap-3.5 group shrink-0 cursor-pointer ml-0 lg:ml-6 xl:ml-10"
             title="Go to Home"
           >
-            <div className="relative">
+            <div className="relative shrink-0">
               <div className="absolute -inset-1.5 bg-[#CC0000]/30 rounded-full blur-md opacity-0 group-hover:opacity-100 transition-all duration-500 group-hover:scale-125" />
               <Image
                 src="/logo.png"
                 alt="Sigiri Arts"
                 width={48}
                 height={48}
-                className="relative object-contain transition-transform duration-300 group-hover:scale-110"
+                className="w-10 h-10 sm:w-12 sm:h-12 relative object-contain transition-transform duration-300 group-hover:scale-110"
               />
             </div>
             <div>
-              <div className="flex items-center gap-2">
-                <span className="text-[var(--c-1)] font-black text-base sm:text-lg tracking-wider leading-none group-hover:text-[#CC0000] transition-colors">
+              <div className="flex items-center gap-1.5 sm:gap-2">
+                <span className="text-[var(--c-1)] font-black text-sm sm:text-base md:text-lg tracking-wider leading-none group-hover:text-[#CC0000] transition-colors whitespace-nowrap">
                   SIGIRI ARTS
                 </span>
-                <span className="inline-block w-2 h-2 rounded-full bg-[#CC0000] animate-ping" />
+                <span className="inline-block w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full bg-[#CC0000] animate-ping shrink-0" />
               </div>
-              <p className="text-[#CC0000] text-[10px] sm:text-[11px] font-extrabold tracking-[0.35em] uppercase leading-none mt-1.5">
+              <p className="text-[#CC0000] text-[9px] sm:text-[10px] md:text-[11px] font-extrabold tracking-[0.3em] uppercase leading-none mt-1 sm:mt-1.5">
                 INGIRIYA
               </p>
             </div>
           </Link>
 
           {/* Unified Desktop Navigation Container - LARGER & Roomier */}
-          <div className="hidden md:flex items-center justify-between gap-4 lg:gap-6 bg-[var(--bg-2)]/90 border border-[var(--b-1)] px-6 py-2.5 rounded-none shadow-md backdrop-blur-xl font-[Arial,sans-serif]">
+          <div className="hidden lg:flex items-center justify-between gap-4 xl:gap-6 bg-[var(--bg-2)]/90 border border-[var(--b-1)] px-6 py-2.5 rounded-none shadow-md backdrop-blur-xl font-[Arial,sans-serif]">
             {navLinks.map((link) => {
               const isActive = activeSection === link.href.replace("#", "");
               return (
@@ -145,20 +144,20 @@ export default function Navbar() {
             </Link>
           </div>
 
-          {/* Right Action: Theme Switcher & Mobile Hamburger - LARGER */}
-          <div className="flex items-center gap-3 shrink-0">
+          {/* Right Action: Theme Switcher & Mobile Hamburger */}
+          <div className="flex items-center gap-2 sm:gap-3 shrink-0">
             {/* Theme Toggle Button */}
             <button
               onClick={toggle}
               title="Toggle Light/Dark Theme"
-              className="w-10 h-10 rounded-full border border-[var(--b-1)] bg-[var(--bg-2)] hover:border-[#CC0000] text-[var(--c-2)] hover:text-[#CC0000] transition-all flex items-center justify-center text-sm shadow-sm hover:rotate-45"
+              className="w-9 h-9 sm:w-10 sm:h-10 rounded-full border border-[var(--b-1)] bg-[var(--bg-2)] hover:border-[#CC0000] text-[var(--c-2)] hover:text-[#CC0000] transition-all flex items-center justify-center text-sm shadow-sm hover:rotate-45"
             >
               {theme === "dark" ? "☀️" : "🌙"}
             </button>
 
             {/* Mobile Menu Hamburger */}
             <button
-              className="md:hidden text-[var(--c-1)] hover:text-[#CC0000] p-2 rounded-lg border border-[var(--b-1)] bg-[var(--bg-2)] transition-colors"
+              className="lg:hidden text-[var(--c-1)] hover:text-[#CC0000] p-2 rounded-xl border border-[var(--b-1)] bg-[var(--bg-2)] transition-colors cursor-pointer"
               onClick={() => setMenuOpen(!menuOpen)}
               aria-label="Toggle Menu"
             >
@@ -177,33 +176,49 @@ export default function Navbar() {
         <div className="h-[1px] w-full bg-gradient-to-r from-transparent via-[#CC0000]/50 to-transparent" />
       </nav>
 
-      {/* Mobile Menu Dropdown */}
+      {/* Mobile Menu Dropdown - Contained card with safe margins */}
       {menuOpen && (
-        <div className="md:hidden w-full bg-[var(--bg-1)]/98 backdrop-blur-2xl border-b border-[#CC0000]/30 shadow-2xl animate-in slide-in-from-top duration-300 px-6 py-6">
-          <div className="flex flex-col gap-2 max-w-md mx-auto">
-            {navLinks.map((link) => (
-              <Link
-                key={link.href}
-                href={link.href}
-                className="py-3 px-4 rounded-2xl text-[var(--c-1)] hover:bg-[#CC0000]/15 hover:text-[#CC0000] text-xs font-black tracking-widest uppercase transition-all flex items-center justify-between"
-                onClick={() => setMenuOpen(false)}
-              >
-                <span>{link.label}</span>
-                <span className="text-[#CC0000]">→</span>
-              </Link>
-            ))}
+        <div className="lg:hidden w-full px-4 sm:px-6 pt-2 pb-5 animate-in slide-in-from-top duration-300">
+          <div className="bg-[var(--bg-2)]/98 backdrop-blur-2xl border-2 border-[var(--b-1)] rounded-3xl p-4 sm:p-5 shadow-2xl max-w-lg mx-auto space-y-2">
+            {navLinks.map((link) => {
+              const isActive = activeSection === link.href.replace("#", "");
+              return (
+                <Link
+                  key={link.href}
+                  href={link.href}
+                  className={`py-3 px-4 rounded-2xl text-xs sm:text-sm font-black tracking-wider uppercase transition-all duration-200 flex items-center justify-between ${
+                    isActive
+                      ? "bg-[#CC0000] text-white shadow-md shadow-red-600/30 scale-[1.01]"
+                      : "text-[var(--c-1)] hover:bg-[var(--bg-3)] hover:text-[#CC0000]"
+                  }`}
+                  onClick={() => setMenuOpen(false)}
+                >
+                  <span className="flex items-center gap-2.5">
+                    <span
+                      className={`w-2 h-2 rounded-full transition-colors ${
+                        isActive ? "bg-white" : "bg-[#CC0000]"
+                      }`}
+                    />
+                    {link.label}
+                  </span>
+                  <span className={isActive ? "text-white" : "text-[#CC0000]"}>→</span>
+                </Link>
+              );
+            })}
 
-            <div className="pt-4 mt-2 border-t border-[var(--b-1)] flex items-center justify-between gap-3">
+            <div className="pt-3 mt-1 border-t border-[var(--b-1)] flex items-center justify-between gap-3">
               <a
-                href="tel:0779533574"
-                className="text-xs font-bold text-green-500 flex items-center gap-1.5 bg-green-500/10 px-3 py-2 rounded-xl"
+                href="https://wa.me/94779533574?text=Hi%20Sigiri%20Arts"
+                target="_blank"
+                rel="noreferrer"
+                className="flex-1 flex items-center justify-center gap-2 bg-green-500/10 hover:bg-green-600 text-green-500 hover:text-white border border-green-500/30 py-2.5 px-3 rounded-xl text-xs font-bold transition-all shadow-sm"
               >
-                <span>📞</span>
+                <span>💬</span>
                 <span>077 953 3574</span>
               </a>
               <Link
                 href="#contact"
-                className="bg-[#CC0000] text-white px-5 py-2 rounded-xl text-xs font-black uppercase tracking-wider shadow-md"
+                className="flex-1 text-center bg-[#CC0000] hover:bg-[#FF1111] text-white py-2.5 px-4 rounded-xl text-xs font-black uppercase tracking-wider transition-all shadow-md shadow-red-600/20"
                 onClick={() => setMenuOpen(false)}
               >
                 Contact Us
