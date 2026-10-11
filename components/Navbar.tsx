@@ -96,56 +96,62 @@ export default function Navbar() {
             </div>
           </Link>
 
-          {/* Unified Desktop Navigation Container - LARGER & Roomier */}
-          <div className="hidden lg:flex items-center justify-between gap-4 xl:gap-6 bg-[var(--bg-2)]/90 border border-[var(--b-1)] px-6 py-2.5 rounded-none shadow-md backdrop-blur-xl font-[Arial,sans-serif]">
-            {navLinks.map((link) => {
-              const isActive = activeSection === link.href.replace("#", "");
-              return (
-                <Link
-                  key={link.href}
-                  href={link.href}
-                  className={`relative px-4 py-2 rounded-none text-xs sm:text-sm font-bold tracking-wider uppercase transition-all duration-300 whitespace-nowrap ${
-                    isActive
-                      ? "text-white bg-[#CC0000] shadow-[0_0_15px_rgba(204,0,0,0.5)] scale-105"
-                      : "text-[var(--c-3)] hover:text-white hover:bg-[#CC0000]/80"
-                  }`}
-                >
-                  {link.label}
-                  {isActive && (
-                    <span className="absolute bottom-0 left-0 right-0 h-[2.5px] bg-white animate-pulse" />
-                  )}
-                </Link>
-              );
-            })}
+          {/* Unified Desktop Navigation Container - LARGER & Roomier with extra spacing */}
+          <div className="hidden lg:flex items-center justify-between gap-6 xl:gap-8 bg-[var(--bg-2)]/90 border border-[var(--b-1)] px-7 xl:px-9 py-2.5 rounded-none shadow-md backdrop-blur-xl font-[Arial,sans-serif]">
+            {/* Nav Links with clear spacing */}
+            <div className="flex items-center gap-2 xl:gap-3.5">
+              {navLinks.map((link) => {
+                const isActive = activeSection === link.href.replace("#", "");
+                return (
+                  <Link
+                    key={link.href}
+                    href={link.href}
+                    className={`relative px-4.5 xl:px-5 py-2 rounded-none text-xs sm:text-sm font-bold tracking-wider uppercase transition-all duration-300 whitespace-nowrap ${
+                      isActive
+                        ? "text-white bg-[#CC0000] shadow-[0_0_15px_rgba(204,0,0,0.5)] scale-105"
+                        : "text-[var(--c-3)] hover:text-white hover:bg-[#CC0000]/80"
+                    }`}
+                  >
+                    {link.label}
+                    {isActive && (
+                      <span className="absolute bottom-0 left-0 right-0 h-[2.5px] bg-white animate-pulse" />
+                    )}
+                  </Link>
+                );
+              })}
+            </div>
 
             {/* Divider Dot */}
-            <span className="w-2 h-2 bg-[var(--b-2)]" />
+            <span className="w-2 h-2 bg-[var(--b-2)] shrink-0" />
 
-            {/* WhatsApp Number Button - LARGER */}
-            <a
-              href="https://wa.me/94779533574?text=Hi%20Sigiri%20Arts"
-              target="_blank"
-              rel="noreferrer"
-              className="flex items-center gap-2 bg-green-500/10 hover:bg-green-600 text-green-500 hover:text-white border border-green-500/30 px-4 py-2 rounded-none text-xs sm:text-sm font-bold transition-all shadow-sm group whitespace-nowrap hover:shadow-[0_0_15px_rgba(34,197,94,0.4)]"
-              title="Chat on WhatsApp"
-            >
-              <span className="text-base group-hover:scale-125 transition-transform duration-300">💬</span>
-              <span className="text-xs sm:text-sm font-semibold tracking-wide">077 953 3574</span>
-            </a>
+            {/* Actions group with extra gap */}
+            <div className="flex items-center gap-4 xl:gap-5">
+              {/* WhatsApp Number Button */}
+              <a
+                href="https://wa.me/94779533574?text=Hi%20Sigiri%20Arts"
+                target="_blank"
+                rel="noreferrer"
+                className="flex items-center gap-2 bg-green-500/10 hover:bg-green-600 text-green-500 hover:text-white border border-green-500/30 px-4.5 py-2 rounded-none text-xs sm:text-sm font-bold transition-all shadow-sm group whitespace-nowrap hover:shadow-[0_0_15px_rgba(34,197,94,0.4)]"
+                title="Chat on WhatsApp"
+              >
+                <span className="text-base group-hover:scale-125 transition-transform duration-300">💬</span>
+                <span className="text-xs sm:text-sm font-semibold tracking-wide">077 953 3574</span>
+              </a>
 
-            {/* Contact Button - LARGER */}
-            <Link
-              href="#contact"
-              className="relative overflow-hidden bg-gradient-to-r from-[#CC0000] to-[#E60000] hover:from-[#E60000] hover:to-[#FF1111] text-white px-6 py-2 text-xs sm:text-sm font-black tracking-widest uppercase transition-all rounded-none shadow-[0_0_15px_rgba(204,0,0,0.4)] hover:shadow-[0_0_25px_rgba(204,0,0,0.7)] hover:scale-105 whitespace-nowrap"
-            >
-              {/* Shimmer Light Bar */}
-              <span className="animate-shimmer pointer-events-none" />
-              <span className="relative z-10">CONTACT</span>
-            </Link>
+              {/* Contact Button */}
+              <Link
+                href="#contact"
+                className="relative overflow-hidden bg-gradient-to-r from-[#CC0000] to-[#E60000] hover:from-[#E60000] hover:to-[#FF1111] text-white px-6 py-2 text-xs sm:text-sm font-black tracking-widest uppercase transition-all rounded-none shadow-[0_0_15px_rgba(204,0,0,0.4)] hover:shadow-[0_0_25px_rgba(204,0,0,0.7)] hover:scale-105 whitespace-nowrap"
+              >
+                {/* Shimmer Light Bar */}
+                <span className="animate-shimmer pointer-events-none" />
+                <span className="relative z-10">CONTACT</span>
+              </Link>
+            </div>
           </div>
 
           {/* Right Action: Theme Switcher & Mobile Hamburger */}
-          <div className="flex items-center gap-2 sm:gap-3 shrink-0">
+          <div className="flex items-center gap-3 sm:gap-4 shrink-0">
             {/* Theme Toggle Button */}
             <button
               onClick={toggle}
@@ -157,7 +163,7 @@ export default function Navbar() {
 
             {/* Mobile Menu Hamburger */}
             <button
-              className="lg:hidden text-[var(--c-1)] hover:text-[#CC0000] p-2 rounded-xl border border-[var(--b-1)] bg-[var(--bg-2)] transition-colors cursor-pointer"
+              className="lg:hidden text-[var(--c-1)] hover:text-[#CC0000] p-2.5 rounded-xl border border-[var(--b-1)] bg-[var(--bg-2)] transition-colors cursor-pointer"
               onClick={() => setMenuOpen(!menuOpen)}
               aria-label="Toggle Menu"
             >
@@ -176,26 +182,26 @@ export default function Navbar() {
         <div className="h-[1px] w-full bg-gradient-to-r from-transparent via-[#CC0000]/50 to-transparent" />
       </nav>
 
-      {/* Mobile Menu Dropdown - Contained card with safe margins */}
+      {/* Mobile Menu Dropdown - Contained card with safe margins and increased item spacing */}
       {menuOpen && (
-        <div className="lg:hidden w-full px-4 sm:px-6 pt-2 pb-5 animate-in slide-in-from-top duration-300">
-          <div className="bg-[var(--bg-2)]/98 backdrop-blur-2xl border-2 border-[var(--b-1)] rounded-3xl p-4 sm:p-5 shadow-2xl max-w-lg mx-auto space-y-2">
+        <div className="lg:hidden w-full px-4 sm:px-6 pt-3 pb-6 animate-in slide-in-from-top duration-300">
+          <div className="bg-[var(--bg-2)]/98 backdrop-blur-2xl border-2 border-[var(--b-1)] rounded-3xl p-5 sm:p-6 shadow-2xl max-w-lg mx-auto flex flex-col gap-3.5">
             {navLinks.map((link) => {
               const isActive = activeSection === link.href.replace("#", "");
               return (
                 <Link
                   key={link.href}
                   href={link.href}
-                  className={`py-3 px-4 rounded-2xl text-xs sm:text-sm font-black tracking-wider uppercase transition-all duration-200 flex items-center justify-between ${
+                  className={`py-3.5 px-5 rounded-2xl text-xs sm:text-sm font-black tracking-wider uppercase transition-all duration-200 flex items-center justify-between ${
                     isActive
                       ? "bg-[#CC0000] text-white shadow-md shadow-red-600/30 scale-[1.01]"
                       : "text-[var(--c-1)] hover:bg-[var(--bg-3)] hover:text-[#CC0000]"
                   }`}
                   onClick={() => setMenuOpen(false)}
                 >
-                  <span className="flex items-center gap-2.5">
+                  <span className="flex items-center gap-3">
                     <span
-                      className={`w-2 h-2 rounded-full transition-colors ${
+                      className={`w-2.5 h-2.5 rounded-full transition-colors ${
                         isActive ? "bg-white" : "bg-[#CC0000]"
                       }`}
                     />
@@ -206,19 +212,19 @@ export default function Navbar() {
               );
             })}
 
-            <div className="pt-3 mt-1 border-t border-[var(--b-1)] flex items-center justify-between gap-3">
+            <div className="pt-4 mt-2 border-t border-[var(--b-1)] flex items-center justify-between gap-3.5">
               <a
                 href="https://wa.me/94779533574?text=Hi%20Sigiri%20Arts"
                 target="_blank"
                 rel="noreferrer"
-                className="flex-1 flex items-center justify-center gap-2 bg-green-500/10 hover:bg-green-600 text-green-500 hover:text-white border border-green-500/30 py-2.5 px-3 rounded-xl text-xs font-bold transition-all shadow-sm"
+                className="flex-1 flex items-center justify-center gap-2 bg-green-500/10 hover:bg-green-600 text-green-500 hover:text-white border border-green-500/30 py-3 px-3 rounded-xl text-xs font-bold transition-all shadow-sm"
               >
                 <span>💬</span>
                 <span>077 953 3574</span>
               </a>
               <Link
                 href="#contact"
-                className="flex-1 text-center bg-[#CC0000] hover:bg-[#FF1111] text-white py-2.5 px-4 rounded-xl text-xs font-black uppercase tracking-wider transition-all shadow-md shadow-red-600/20"
+                className="flex-1 text-center bg-[#CC0000] hover:bg-[#FF1111] text-white py-3 px-4 rounded-xl text-xs font-black uppercase tracking-wider transition-all shadow-md shadow-red-600/20"
                 onClick={() => setMenuOpen(false)}
               >
                 Contact Us
