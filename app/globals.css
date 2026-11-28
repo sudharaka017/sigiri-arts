@@ -1,5 +1,10 @@
 @import "tailwindcss";
+@import url('https://fonts.googleapis.com/css2?family=Comfortaa:wght@500;600;700;800&family=Quicksand:wght@500;600;700&family=Nunito:wght@600;700;800&display=swap');
 @custom-variant dark (&:where(.dark, .dark *));
+
+.font-rounded {
+  font-family: 'Comfortaa', 'Quicksand', 'Nunito', ui-rounded, system-ui, sans-serif;
+}
 
 /* ── Theme Variables ── */
 :root {

@@ -39,9 +39,9 @@ export default function Navbar() {
   if (pathname?.startsWith("/admin")) return null;
 
   return (
-    <header className="fixed top-0 left-0 right-0 z-50 bg-black/40 backdrop-blur-md py-4 sm:py-5">
+    <header className="fixed top-0 left-0 right-0 z-50 bg-black/40 backdrop-blur-md py-4 sm:py-5 font-rounded">
       <div className="max-w-6xl mx-auto px-6 flex items-center justify-between">
-        {/* Brand Name - Pure White */}
+        {/* Brand Name - Pure White with Round Font */}
         <Link
           href="/"
           onClick={(e) => {
@@ -51,12 +51,12 @@ export default function Navbar() {
               window.history.pushState(null, "", "/");
             }
           }}
-          className="text-white font-extrabold text-base sm:text-lg tracking-widest uppercase hover:text-[#CC0000] transition-colors"
+          className="text-white font-extrabold text-base sm:text-lg tracking-wider uppercase hover:text-[#CC0000] transition-colors"
         >
           SIGIRI ARTS
         </Link>
 
-        {/* Pure White Nav Words Only */}
+        {/* Pure White Nav Words Only with Round Font */}
         <nav className="hidden md:flex items-center gap-8 lg:gap-10">
           {navLinks.map((link) => {
             const isActive = activeSection === link.href.replace("#", "");
@@ -67,7 +67,7 @@ export default function Navbar() {
                 className={`text-sm tracking-wider uppercase transition-all duration-200 ${
                   isActive
                     ? "text-white font-bold underline underline-offset-8 decoration-[#CC0000] decoration-2"
-                    : "text-white font-medium hover:text-[#CC0000]"
+                    : "text-white/90 font-semibold hover:text-[#CC0000]"
                 }`}
               >
                 {link.label}
