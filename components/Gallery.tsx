@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useState } from "react";
+import Image from "next/image";
 
 interface Product {
   id: number;
@@ -138,11 +139,12 @@ export default function Gallery() {
 
                 <div className="relative z-10 w-16 h-16 rounded-2xl bg-[#CC0000]/15 border border-[#CC0000]/30 flex items-center justify-center overflow-hidden group-hover:scale-110 group-hover:bg-[#CC0000]/25 transition-all duration-300 mb-2 shadow-inner">
                   {thumbImage ? (
-                    <img
+                    <Image
                       src={thumbImage}
                       alt={item.label}
-                      className="w-full h-full object-cover"
-                      loading="lazy"
+                      fill
+                      sizes="64px"
+                      className="object-cover"
                     />
                   ) : (
                     <span className="text-4xl">{item.emoji}</span>
@@ -256,10 +258,13 @@ export default function Gallery() {
                     {/* Main Image Display */}
                     <div className="relative w-full aspect-[16/10] sm:aspect-[16/9] bg-black/50 rounded-2xl overflow-hidden flex items-center justify-center border border-[var(--b-1)] shadow-inner">
                       {activePhotos.length > 0 ? (
-                        <img
+                        <Image
                           src={activePhotos[selectedImageIndex] || activePhotos[0]}
                           alt={activeProduct.name}
-                          className="w-full h-full object-contain"
+                          fill
+                          sizes="(max-width: 768px) 100vw, 800px"
+                          className="object-contain"
+                          priority
                         />
                       ) : (
                         <div className="flex flex-col items-center justify-center p-8 text-center">
@@ -284,13 +289,19 @@ export default function Gallery() {
                             key={i}
                             type="button"
                             onClick={() => setSelectedImageIndex(i)}
-                            className={`w-14 h-14 rounded-xl overflow-hidden border-2 transition-all shrink-0 ${
+                            className={`relative w-14 h-14 rounded-xl overflow-hidden border-2 transition-all shrink-0 ${
                               selectedImageIndex === i
                                 ? "border-[#CC0000] scale-105 shadow-md"
                                 : "border-transparent opacity-60 hover:opacity-100"
                             }`}
                           >
-                            <img src={imgUrl} alt={`Thumbnail ${i}`} className="w-full h-full object-cover" />
+                            <Image
+                              src={imgUrl}
+                              alt={`Thumbnail ${i}`}
+                              fill
+                              sizes="56px"
+                              className="object-cover"
+                            />
                           </button>
                         ))}
                       </div>

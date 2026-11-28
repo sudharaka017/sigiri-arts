@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useState, useMemo } from "react";
+import Image from "next/image";
 
 interface Product {
   id: number;
@@ -131,13 +132,13 @@ export default function Services() {
                 onClick={() => handleCategorySelect(cat.name)}
                 className={`relative p-5 sm:p-6 rounded-3xl flex flex-col items-center justify-center gap-3 transition-all duration-300 min-h-[160px] cursor-pointer text-center group ${
                   isSelected
-                    ? "bg-[#141414] border-2 border-[#CC0000] shadow-[0_0_25px_rgba(204,0,0,0.35)] scale-[1.02]"
-                    : "bg-[var(--bg-card)] border border-[var(--b-1)] hover:border-[#444] hover:bg-[#181818]"
+                    ? "bg-[var(--bg-card)] border-2 border-[#CC0000] shadow-[0_0_25px_rgba(204,0,0,0.35)] scale-[1.02]"
+                    : "bg-[var(--bg-card)] border border-[var(--b-1)] hover:border-[#CC0000] hover:bg-[var(--bg-3)]"
                 }`}
               >
                 {/* Center Photo / Icon Badge */}
                 <div
-                  className={`w-14 h-14 rounded-2xl flex items-center justify-center overflow-hidden transition-transform duration-300 group-hover:scale-110 shadow-sm ${
+                  className={`relative w-14 h-14 rounded-2xl flex items-center justify-center overflow-hidden transition-transform duration-300 group-hover:scale-110 shadow-sm ${
                     isSelected
                       ? "bg-[#CC0000]/20 border border-[#CC0000]/40"
                       : "bg-[var(--bg-1)] border border-[var(--b-1)]"
@@ -147,13 +148,12 @@ export default function Services() {
                     const photo = getCategoryPhoto(cat.name);
                     if (photo) {
                       return (
-                        <img
+                        <Image
                           src={photo}
                           alt={cat.name}
-                          className={`w-full h-full ${
-                            cat.name === "All" ? "object-contain p-2" : "object-cover"
-                          }`}
-                          loading="lazy"
+                          fill
+                          sizes="56px"
+                          className={cat.name === "All" ? "object-contain p-2" : "object-cover"}
                         />
                       );
                     }

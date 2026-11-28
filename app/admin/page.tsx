@@ -134,6 +134,15 @@ export default function AdminPage() {
   };
 
   useEffect(() => {
+    // Check if session was preserved in sessionStorage
+    const savedPw = typeof window !== "undefined" ? sessionStorage.getItem("sigiri_admin_pw") : null;
+    if (savedPw === ADMIN_PW) {
+      setPassword(savedPw);
+      setAuthed(true);
+    }
+  }, []);
+
+  useEffect(() => {
     if (authed) {
       fetchProducts();
       fetchHomeImages();
@@ -144,6 +153,10 @@ export default function AdminPage() {
   const handleLogin = () => {
     if (password === ADMIN_PW) {
       setAuthed(true);
+      if (typeof window !== "undefined") {
+        sessionStorage.setItem("sigiri_admin_pw", password);
+      }
+      setAuthError("");
     } else {
       setAuthError("Wrong password! Default is sigiri2024");
     }
@@ -695,6 +708,9 @@ export default function AdminPage() {
               onClick={() => {
                 setAuthed(false);
                 setPassword("");
+                if (typeof window !== "undefined") {
+                  sessionStorage.removeItem("sigiri_admin_pw");
+                }
               }}
               className="border border-[#CC0000]/40 text-[#CC0000] hover:bg-[#CC0000]/10 px-3.5 py-2 rounded-xl text-xs font-bold transition-all"
             >
