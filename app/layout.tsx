@@ -16,6 +16,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body className="bg-[var(--bg-1)] text-[var(--c-2)]">
         <ThemeProvider>
           <ScrollObserver />
+          <Navbar />
           <main>{children}</main>
           <Footer />
         </ThemeProvider>
